@@ -14,7 +14,7 @@ Build the same application both natively for the host and cross compiled for a p
 
 This builds on [Multiple Targets](multiple-targets.md), with two differences:
 
-1. **The platform target changes the compiler** — `lib.lang.c.config` sets `cmd_cc` and `cmd_ld` to `clang`, and passes the target architecture flags in both `cflags` and `ldflags`
+1. **The platform target changes the compiler** — `lib.lang.c.mod` sets `cmd_cc` and `cmd_ld` to `clang`, and passes the target architecture flags in both `cflags` and `ldflags`
 2. **Some modules are architecture-specific** — The board support package (BSP) has a real implementation in `bsp_riscv64.c` for the platform, and a mock in `bsp_mock.c` that runs on the host
 
 Everything that differs between the targets is collected in the `board` object, with one module per board. Each one merges the compiler configuration with the BSP for that board. The application, `my_app`, is shared, and only uses the BSP interface in `bsp.h`. Selecting a target is then a matter of picking a board when combining the modules for the output.

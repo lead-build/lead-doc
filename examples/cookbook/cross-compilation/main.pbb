@@ -20,7 +20,7 @@ let
     # board support package
     board = {
         posix = lib.merge [
-            lib.lang.c.config {
+            lib.lang.c.mod {
                 # default flags for posix
                 cmd_cc = "clang";
                 cmd_ld = "clang";
@@ -32,7 +32,7 @@ let
         ];
         riscv64 = lib.merge [
             lib.lang.config.mod { arch = "riscv64"; },
-            lib.lang.c.config {
+            lib.lang.c.mod {
                 # Custom compiler and flags for target
                 cmd_cc = "clang";
                 cmd_ld = "clang";

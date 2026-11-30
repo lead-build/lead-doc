@@ -16,7 +16,7 @@ The key pattern here is:
 
 1. **Define the shared module once** — `my_app` contains the common C code and include paths
 2. **Create multiple build targets** — Each `lib.build` creates a separate output with different configuration
-3. **Apply variant-specific settings** — Use `lib.lang.c.config` to set different compiler flags for each target
+3. **Apply variant-specific settings** — Use `lib.lang.c.mod` to set different compiler flags for each target
 4. **Name the builds** — The file evaluates to an object with one field per build
 
 This approach avoids duplicating source file lists while allowing each target to have its own compiler flags and output name.
