@@ -33,6 +33,7 @@ nav:
     - "Simple C Application": cookbook/simple-c-app.md
     - "Multiple Targets": cookbook/multiple-targets.md
     - "Cross Compilation": cookbook/cross-compilation.md
+    - "Feature Flags": cookbook/feature-flags.md
     - "Mixing C and Rust": cookbook/c-and-rust.md
     - "Splitting Into Libraries": cookbook/splitting-into-libraries.md
     - "Running Tests": cookbook/testing.md

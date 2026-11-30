@@ -75,3 +75,4 @@ Since the condition is evaluated on the resolved build, it is the board passed t
 
 - [Multiple Targets with Different Configurations](multiple-targets.md) — The basis for this pattern
 - [Running Tests](testing.md) — The native target, with the mock BSP, is a good place to run tests
+- [Feature Flags](feature-flags.md) — Gating modules on enabled features instead of the architecture

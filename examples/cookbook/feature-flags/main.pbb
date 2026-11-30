@@ -1,0 +1,43 @@
+|{ cwd, include, ... }|
+let
+    lib = include "${cwd}/lead-lib/lead-lib.pbb" { };
+
+    # The codec library selects its parts by the enabled features
+    codec = include "${cwd}/lib/codec/codec.pbb" lib;
+
+    my_app = lib.merge [
+        lib.lang.c.mod {
+            inc = [ "${cwd}/src/" ];
+            src = [ "${cwd}/src/main.c" ];
+            feature_defines = {
+                feat_a = "HAS_FEAT_A";
+                feat_b = "HAS_FEAT_B";
+                feat_c = "HAS_FEAT_C";
+            };
+        },
+        lib.gate_features [ "feat_a" ] (lib.lang.c.mod {
+            src = [ "${cwd}/src/feat_a.c" ];
+        }),
+        # Needs both features: gate_features includes on any of them
+        lib.gate (|self| self.config.has_feature "feat_a" && self.config.has_feature "feat_b") (lib.lang.c.mod {
+            src = [ "${cwd}/src/feat_a_b.c" ];
+        }),
+        codec,
+    ];
+in
+{
+    # No features enabled
+    basic = lib.build [
+        lib.lang.config.simple "${cwd}",
+        lib.lang.c.app_build "my_app_basic",
+        my_app,
+    ];
+
+    # feat_a and feat_b enabled, feat_c left out
+    full = lib.build [
+        lib.lang.config.simple "${cwd}",
+        lib.lang.c.app_build "my_app_full",
+        lib.lang.config.features [ "feat_a", "feat_b" ],
+        my_app,
+    ];
+}

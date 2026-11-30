@@ -1,0 +1,17 @@
+|{ cwd, ... }|
+| lib |
+lib.merge [
+    lib.lang.c.mod {
+        inc = [ "${cwd}/src/" ];
+    },
+    # Shared by both encodings
+    lib.gate_features [ "feat_b", "feat_c" ] (lib.lang.c.mod {
+        src = [ "${cwd}/src/codec_common.c" ];
+    }),
+    lib.gate_features [ "feat_b" ] (lib.lang.c.mod {
+        src = [ "${cwd}/src/codec_b.c" ];
+    }),
+    lib.gate_features [ "feat_c" ] (lib.lang.c.mod {
+        src = [ "${cwd}/src/codec_c.c" ];
+    }),
+]
