@@ -10,14 +10,15 @@ The main Lead compiler that generates Ninja build files from your Lead configura
 Usage: pb [OPTIONS]
 
 Options:
-  -i, --input <INPUT>     Root description file
-  -o, --output <OUTPUT>   Output file path
-  -C <DIR>                Change directory before invoking command
-  -P, --path <NAME=PATH>  Add paths to the top level args object
-  -E, --eval              Print evaluated output instead of generating build.ninja
-  -v, --verbose...        Increase verbosity (can be passed multiple times, up to -vvv)
-  -h, --help              Print help
-  -V, --version           Print version
+  -i, --input <INPUT>      Root description file
+  -o, --output <OUTPUT>    Output file path
+  -C <DIR>                 Change directory before invoking command
+  -P, --path <NAME=PATH>   Add paths to the top level args object
+  -A, --arg <NAME=STRING>  Add strings to the top level args object
+  -E, --eval               Print evaluated output instead of generating build.ninja
+  -v, --verbose...         Increase verbosity (can be passed multiple times, up to -vvv)
+  -h, --help               Print help
+  -V, --version            Print version
 ```
 
 Without `-o`, the output is written to `build.ninja`.
