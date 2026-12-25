@@ -54,6 +54,49 @@ They accept the same file types as `src`, and are compiled the same way. At link
 
 When a module with start or end files is used as a relocated library, they are not relocated into the library object. They are instead placed on the link line of the application that uses the library.
 
+## Linker scripts
+
+A linker script is passed to the link through the `ldflags` argument of `lib.lang.c.mod`:
+
+```pbb
+lib.lang.c.mod {
+    src = [ "${cwd}/src/main.c" ];
+    ldflags = [ "-Wl,-T,${cwd}/src/app.ld" ];
+}
+```
+
+Files that the link reads but that are not on its input list, such as a linker script, are listed in `link_deps`. They become implicit dependencies of the link of the application, of test executables, and of a relocated library. Ninja then builds them before the link, and links again when they change.
+
+`link_deps` is required when the build generates the script. Interpolating a path into a string, as in `ldflags`, does not carry the build that produces the file, so the script is listed in both places:
+
+```pbb
+|{ cwd, include, pb, ... }|
+let
+    lib = include "${cwd}/lead-lib/lead-lib.pbb" { };
+
+    rule_gen = pb.rule (|{ input, output, ... }| {
+        command = [ "cp", input, output ];
+    });
+    script = rule_gen {
+        input = cwd / "src" / "app.ld.in";
+        output = cwd / "build" / "app.ld";
+    };
+in
+lib.build [
+    lib.lang.c.app_build "my_app",
+    lib.lang.config.simple "${cwd}",
+    lib.lang.c.mod {
+        src = [ "${cwd}/src/main.c" ];
+        ldflags = [ "-Wl,-T,${script}" ];
+        link_deps = [ script ];
+    },
+]
+```
+
+As with `ldflags`, a relocated library does not pass `link_deps` on to the application that uses it. The counterpart of `link_deps` for compiles is `extra_deps`.
+
+With `link_depfile = true`, the linker writes the files that it reads, including scripts that the linker script includes, to a depfile. This requires lld, or GNU ld 2.40 or later. The depfile takes effect only after a first link, so it does not replace `link_deps` for generated files.
+
 ## Source Files
 
 The C sources used in this example:

@@ -34,7 +34,7 @@ build out/my_app_native: clang_o build/my_app_native/bsp/bsp_mock.o build/my_app
 build out/my_app_platform: clang_o_targetriscvunknownelf build/my_app_platform/bsp/bsp_riscv64.o build/my_app_platform/src/main.o build/my_app_platform/lib/aes/src/aes_hw_riscv64.o
 ```
 
-The platform target in this example is only there to prove the point. The platform build is linked with `-nostdlib`, since there is no C library for the platform, and has no start code, so the linker warns that it can't find `_start`. A real platform would provide its start code, for example with `start_src` as described in [Simple C Application](simple-c-app.md#start-and-end-files), and a linker script in `ldflags`.
+The platform target in this example is only there to prove the point. The platform build is linked with `-nostdlib`, since there is no C library for the platform, and has no start code, so the linker warns that it can't find `_start`. A real platform would provide its start code, for example with `start_src` as described in [Simple C Application](simple-c-app.md#start-and-end-files), and [a linker script in `ldflags`](simple-c-app.md#linker-scripts).
 
 ## Source Files
 
